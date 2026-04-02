@@ -1,24 +1,50 @@
-# TIPinBoard: Automated Workbench for Threat Intelligence
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
+# 🎯 TIPinBoard
+**Automated Workbench for Threat Intelligence**
 
-**TIPinBoard** is an open-source, longitudinal tracking workbench for Cyber Threat Intelligence (CTI) analysts. It facilitates the automated lifecycle management of Indicators of Compromise (IOCs) by shifting the operational paradigm from passive, point-in-time data collection to **active, state-change monitoring**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](http://makeapullrequest.com)
+
+**Hackers rotate their infrastructure constantly. Stop chasing ghosts and start setting traps.**
+
+</div>
+
+---
+
+**TIPinBoard** is an open-source threat intelligence tool and automated IOC monitor. Instead of manually checking if a malware domain has woken up or if an IP has changed, you pin it here. We track it over time and alert you the second it moves.
+
+Whether you need to track malware infrastructure, monitor command and control (C2) domains, or watch hash detection ratios, TIPinBoard is your automated overwatch.
+
+> **The "Bingo" Moment:** You investigate a domain. It's a parking page. "Clean" on VirusTotal. You pin it to TIPinBoard. Two days later: **Delta Alert**. *Domain resolution changed from `0.0.0.0` to `45.x.x.x`.* **Bingo.** You caught a C2 server coming online before anyone else even noticed.
+
+---
+
+### For the CTI Analysts
+
+Under the hood, **TIPinBoard** is a longitudinal tracking workbench for Cyber Threat Intelligence (CTI). It facilitates the automated lifecycle management of Indicators of Compromise (IOCs) by shifting the operational paradigm from passive, point-in-time data collection to **active, state-change monitoring**.
 
 The system addresses the "stale intelligence" problem by establishing a temporal baseline for monitored assets and algorithmically detecting significant deviations (Deltas)—such as changes in detection ratios, DNS resolutions, or WHOIS data—thereby reducing alert fatigue and focusing analyst attention on evolutionary threats.
 
 ---
-**TIPinBoard** turns your static Indicators of Compromise (IOCs) into active intelligence traps.
 
-# The "Bingo" Moment
-Imagine this: You are investigating a suspicious domain. It currently resolves to a parking page and shows "Clean" on VirusTotal. Most analysts would archive it and move on.
-
-You pin it to **TIPinBoard**. Two days later, you get a notification: **Delta Alert**.
-> *Domain resolution changed from `0.0.0.0` to `45.x.x.x`.*
-
-**Bingo.** You just caught a Command & Control (C2) server "waking up" in real-time, long before it appears on public blocklists. TIPinBoard automates this longitudinal tracking, shifting the paradigm from passive looking to active hunting.
+## 📑 Table of Contents
+- [🚀 Key Value Proposition](#-key-value-proposition)
+- [✨ Features](#-features)
+- [🛠️ Technical Architecture](#️-technical-architecture)
+- [⚡ Getting Started](#-getting-started)
+- [⚙️ Configuration](#️-configuration)
+- [📖 Usage Workflow](#-usage-workflow)
+- [❓ Troubleshooting & FAQ](#-troubleshooting--faq)
+- [🤝 Contributing](#-contributing)
+- [🔮 Roadmap](#-roadmap)
+- [📸 Screenshots](#-screenshots)
+- [🛡️ Security Policy](#️-security-policy)
+- [💬 Community](#-community)
+- [🙏 Acknowledgements](#-acknowledgements)
 
 ---
 
@@ -175,39 +201,47 @@ Contributions are welcome! This tool is designed to be community-driven.
 4. **Push** to the branch.
 5. Open a **Pull Request**.
 
-### Planned 🔮 Roadmap
+## 🔮 Roadmap
+
+### Phase 1: Core Enhancements
 * [ ] **Screenshots:** Add high-quality screenshots of the "Delta Feed" and "Pin Creation" flows to the README.
 * [ ] **LLM Integration:** Integration of local LLMs to generate semantic summaries of complex JSON differences.
 * [ ] **TIP Integration:** Native connectors for MISP and OpenCTI to support automated export of confirmed alerts.
 * [ ] **Notification Webhooks:** Support for Slack/Microsoft Teams webhooks for real-time alerting.
 * [ ] **Other Ideas Welcome** I'd love your Ideas on where this can go!
-```
-The following features are planned to enhance TIPinBoard’s analytic depth and operational efficiency. These updates focus on providing clearer telemetry for analysts and more robust handling of large-scale IOC monitoring.
-1. Advanced Threat Timelines (Competitive Analytics)
-Objective: Implement a graphical "Race to Detection" view to visualize platform parity and lead times.
-Feature Detail: A new top-level sidebar view utilizing Plotly/Altair to map the detection lifecycle of an IOC across multiple providers (VirusTotal, MalwareBazaar, urlscan.io, and Neiki TIP)
-Analytic Value: Specifically identifies which platform flagged a threat first, providing metadata on the "Competitive Element" of vendor detection speed.
-Granularity: Hourly event tracking with explicit status labels (e.g., "Benign" vs. "Malicious").
-2. Enhanced Orchestration & Rate-Limit Spreading
-Objective: Optimize API consumption for high-volume IOC watchlists.
-Feature Detail: Transition from "Burst Polling" to "Load-Balanced Polling." Instead of scanning all IOCs at the start of the hour, the system will implement a temporal distribution algorithm to spread requests evenly across the 60-minute window.
-Observability: Integration of a "Last Scanned" telemetry field next to each Pin in the UI to provide analysts with immediate verification of intelligence freshness.
-3. Intelligence Fidelity & Cross-Platform Correlation
-Objective: Harmonize disparate data sources for a unified threat view.
-Feature Detail: Expansion of the Delta Engine to correlate "Quiet" signals. For example, flagging a "Benign" status on VirusTotal that occurs simultaneously with a "Malicious" verdict on urlscan.io, highlighting potential detection gaps in major repositories.
-Community Contribution: Continued expansion of the connectors.py service to support additional open-source and commercial intelligence feeds.
-4. Enterprise-Grade UX & Input Sanitization
-Objective: Harden the system against malformed data and improve operational flow.
-UI/UX Synchronicity: Implementation of asynchronous spinners and automatic cache invalidation (st.cache_data.clear()) to ensure the dashboard reflects the database state immediately after a new Board or Pin is created.
-Robust Input Schema: A dedicated validation layer to sanitize and normalize inputs (Hashes, IPs, Domains, and URLs) before they reach the monitoring pipeline, preventing injection and ensuring API compatibility.
-State Management: Improving form handling to ensure input fields automatically reset upon successful submission without requiring a manual page refresh.
-🛠 Questions for the Community / Contributors:
-Schema Extension: Would you prefer the "Last Scanned" timestamp to be stored in the Pins table or derived dynamically from the latest Snapshot?
-Timeline Visualization: For the "Threat Timelines" view, should we prioritize a "Gantt-style" lead-time chart or a standard time-series line graph?
-Webhook Support: Should we prioritize Discord/Slack webhooks as part of the "Competitive Alerting" logic?
-```
-```
-````
+
+### Phase 2: Advanced Telemetry & Scale
+*The following features are planned to enhance TIPinBoard’s analytic depth and operational efficiency. These updates focus on providing clearer telemetry for analysts and more robust handling of large-scale IOC monitoring.*
+
+* [ ] **1. Advanced Threat Timelines (Competitive Analytics)**
+  * **Objective:** Implement a graphical "Race to Detection" view to visualize platform parity and lead times.
+  * **Feature Detail:** A new top-level sidebar view utilizing Plotly/Altair to map the detection lifecycle of an IOC across multiple providers (VirusTotal, MalwareBazaar, urlscan.io, and Neiki TIP).
+  * **Analytic Value:** Specifically identifies which platform flagged a threat first, providing metadata on the "Competitive Element" of vendor detection speed.
+  * **Granularity:** Hourly event tracking with explicit status labels (e.g., "Benign" vs. "Malicious").
+
+* [ ] **2. Enhanced Orchestration & Rate-Limit Spreading**
+  * **Objective:** Optimize API consumption for high-volume IOC watchlists.
+  * **Feature Detail:** Transition from "Burst Polling" to "Load-Balanced Polling." Instead of scanning all IOCs at the start of the hour, the system will implement a temporal distribution algorithm to spread requests evenly across the 60-minute window.
+  * **Observability:** Integration of a "Last Scanned" telemetry field next to each Pin in the UI to provide analysts with immediate verification of intelligence freshness.
+
+* [ ] **3. Intelligence Fidelity & Cross-Platform Correlation**
+  * **Objective:** Harmonize disparate data sources for a unified threat view.
+  * **Feature Detail:** Expansion of the Delta Engine to correlate "Quiet" signals. For example, flagging a "Benign" status on VirusTotal that occurs simultaneously with a "Malicious" verdict on urlscan.io, highlighting potential detection gaps in major repositories.
+  * **Community Contribution:** Continued expansion of the `connectors.py` service to support additional open-source and commercial intelligence feeds.
+
+* [ ] **4. Enterprise-Grade UX & Input Sanitization**
+  * **Objective:** Harden the system against malformed data and improve operational flow.
+  * **UI/UX Synchronicity:** Implementation of asynchronous spinners and automatic cache invalidation (`st.cache_data.clear()`) to ensure the dashboard reflects the database state immediately after a new Board or Pin is created.
+  * **Robust Input Schema:** A dedicated validation layer to sanitize and normalize inputs (Hashes, IPs, Domains, and URLs) before they reach the monitoring pipeline, preventing injection and ensuring API compatibility.
+  * **State Management:** Improving form handling to ensure input fields automatically reset upon successful submission without requiring a manual page refresh.
+
+#### 🛠 Questions for the Community / Contributors:
+* **Schema Extension:** Would you prefer the "Last Scanned" timestamp to be stored in the Pins table or derived dynamically from the latest Snapshot?
+* **Timeline Visualization:** For the "Threat Timelines" view, should we prioritize a "Gantt-style" lead-time chart or a standard time-series line graph?
+* **Webhook Support:** Should we prioritize Discord/Slack webhooks as part of the "Competitive Alerting" logic?
+
+---
+
 ## 📸 Screenshots
 
 <p align="center">
@@ -230,12 +264,43 @@ Webhook Support: Should we prioritize Discord/Slack webhooks as part of the "Com
 
 
 
-## 🛡️ License
+## 📜 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://www.google.com/search?q=LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🛡️ Security Policy
+
+We take the security of TIPinBoard seriously. If you discover a security vulnerability within this project, please **do not open a public issue**. Instead, please send a direct message or email to the maintainer. We will address the issue as quickly as possible.
+
+---
+
+## 💬 Community & Code of Conduct
+
+We want to foster a welcoming, inclusive, and harassment-free environment for everyone. Please be respectful and considerate in all interactions.
+
+If you have questions, want to discuss new features, or just want to share how you are using TIPinBoard:
+* Open a [GitHub Discussion](https://github.com/vaibhavspandey/ThreatIntel-Pinboard/discussions)
+* Reach out via GitHub Issues for bugs or specific feature requests.
+
+*(A formal `CODE_OF_CONDUCT.md` will be added in future releases.)*
+
+---
+
+## 🙏 Acknowledgements
+
+This project wouldn't be possible without the incredible work of the teams behind the APIs we consume. A huge thank you to:
+* **[VirusTotal](https://www.virustotal.com/)** for their comprehensive threat intelligence platform.
+* **[MalwareBazaar](https://bazaar.abuse.ch/)** by abuse.ch for their open malware sample repository.
+
+---
 
 ## 📧 Contact
 
-**Vaibhav Pandey** Project Link: [https://github.com/vaibhavspandey/ThreatIntel-Pinboard](https://github.com/vaibhavspandey/ThreatIntel-Pinboard)
+**Vaibhav Pandey**
+* Project Link: [https://github.com/vaibhavspandey/ThreatIntel-Pinboard](https://github.com/vaibhavspandey/ThreatIntel-Pinboard)
+
+<p align="center">
+  <em>Built with ❤️ for the CTI Community</em>
+</p>
 
 
